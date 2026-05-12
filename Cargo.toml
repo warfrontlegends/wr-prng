@@ -1,0 +1,40 @@
+[package]
+name         = "wr-prng"
+version      = "0.1.0"
+edition      = "2021"
+license      = "MIT OR Apache-2.0"
+repository   = "https://github.com/warfrontlegends/wr-prng"
+homepage     = "https://warfrontlegends.com"
+authors      = ["Warfront Legends Team <team@warfrontlegends.com>"]
+rust-version = "1.83"
+description  = "Deterministic PRNG and canonical encoding helpers for Warfront Legends battle simulation."
+keywords     = ["warfront", "prng", "deterministic", "hashing"]
+categories   = ["cryptography", "games"]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+float_arithmetic = "deny"
+float_cmp        = "deny"
+
+[dependencies]
+# Local path for in-monorepo development.  Once `wr-core` is published
+# to a registry, the `version` requirement alone resolves it and the
+# `path` becomes a no-op for downstream consumers.
+wr-core     = { path = "../wr-engine/crates/wr-core", version = "0.1.0" }
+blake3      = "=1.8.5"
+rand_chacha = "0.9"
+rand_core   = "0.9"
+
+[dev-dependencies]
+proptest = "1"
+
+[profile.release]
+codegen-units = 1
+lto           = "fat"
+panic         = "abort"
+opt-level     = 3
+
+[profile.dev]
+opt-level = 1
